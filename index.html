@@ -4,6 +4,463 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HireMe! Profile - Kaneysha Melendez</title>
+    
+    <style> 
+      /* =========================================================
+      COLOR PALETTE (4 Hex Colors - Light Green & Sage Theme)
+      1. #EBF7F0  (Pastel Mint Cream Background)
+      2. #FFFFFF  (Crisp White Cards)
+      3. #439A6B  (Fresh Matcha Sage Accents)
+      4. #1B3B2B  (Deep Forest Green Text)
+      ========================================================= */
+
+      /* Smooth fade-in entrance when the page loads */
+      @keyframes smoothFadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(20px) scale(0.97);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* Cute continuous soft bounce for the top badge */
+      @keyframes cuteBounce {
+        0%, 20%, 50%, 80%, 100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-6px);
+        }
+        60% {
+          transform: translateY(-3px);
+        }
+      }
+
+      /* Playful wiggle animation */
+      @keyframes cuteWiggle {
+        0%, 100% {
+          transform: rotate(0deg) scale(1.06);
+        }
+        25% {
+          transform: rotate(-4deg) scale(1.08);
+        }
+        75% {
+          transform: rotate(4deg) scale(1.08);
+        }
+      }
+
+      /* Squish & bounce effect for buttons */
+      @keyframes buttonBoing {
+        0% {
+          transform: scale(1);
+        }
+        40% {
+          transform: scale(1.12, 0.9);
+        }
+        70% {
+          transform: scale(0.95, 1.05);
+        }
+        100% {
+          transform: scale(1.04) translateY(-3px);
+        }
+      }
+
+      /* Global Styles & Extension: Cute Polka-Dot Background */
+      body {
+        background-color: #EBF7F0;
+        background-image: radial-gradient(#439A6B 1.25px, transparent 1.25px);
+        background-size: 22px 22px;
+        color: #1B3B2B;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        margin: 0;
+        padding: 32px 20px;
+        line-height: 1.7;
+      }
+
+      /* Main Centered Layout */
+      .main-container {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      /* Header Card (Class 1) */
+      .profile-header {
+        background-color: #FFFFFF;
+        color: #1B3B2B;
+        text-align: center;
+        padding: 38px 24px;
+        border-radius: 30px;
+        margin-bottom: 24px;
+        border: 3px solid #439A6B;
+        box-shadow: 0 10px 25px rgba(67, 154, 107, 0.14);
+        opacity: 0;
+        animation: smoothFadeIn 0.8s ease-out forwards;
+      }
+
+      /* Outer Dashed Ring Around Circular Profile Photo */
+      .avatar-ring {
+        width: 152px;
+        height: 152px;
+        border-radius: 50%;
+        border: 3px dashed #439A6B;
+        padding: 5px;
+        margin: 0 auto 14px auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #EBF7F0;
+        transition: transform 0.4s cubic-bezier(0.34, 1.8, 0.64, 1);
+      }
+
+      .avatar-ring:hover {
+        animation: cuteWiggle 0.5s ease-in-out;
+      }
+
+      /* Circular Profile Photo */
+      .profile-pic {
+        width: 144px;
+        height: 144px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #FFFFFF;
+        display: block;
+      }
+
+      .badge-wrapper {
+        margin-bottom: 8px;
+      }
+
+      .status-pill {
+        display: inline-block;
+        background-color: #EBF7F0;
+        color: #439A6B;
+        font-size: 0.88rem;
+        font-weight: 700;
+        padding: 6px 16px;
+        border-radius: 50px;
+        border: 2px solid #439A6B;
+        animation: cuteBounce 2.5s infinite;
+      }
+
+      h1 {
+        font-family: 'Quicksand', sans-serif;
+        color: #439A6B;
+        font-size: 2.8rem;
+        margin: 4px 0 0 0;
+        letter-spacing: -0.5px;
+        transition: transform 0.35s cubic-bezier(0.34, 1.8, 0.64, 1);
+      }
+
+      h1:hover {
+        transform: scale(1.06);
+      }
+
+      .tagline {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1B3B2B;
+        margin: 6px 0 14px 0;
+        opacity: 0.85;
+      }
+
+      /* Cute Personality Trait Pills */
+      .trait-row {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .trait-tag {
+        background-color: #EBF7F0;
+        color: #1B3B2B;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 5px 14px;
+        border-radius: 50px;
+        border: 1.5px dashed #439A6B;
+        transition: transform 0.3s cubic-bezier(0.34, 1.8, 0.64, 1), background-color 0.2s ease;
+      }
+
+      .trait-tag:hover {
+        transform: translateY(-3px) scale(1.06);
+        background-color: #439A6B;
+        color: #FFFFFF;
+      }
+
+      /* Content Cards (Class 2) */
+      .card {
+        background-color: #FFFFFF;
+        padding: 28px;
+        border-radius: 26px;
+        margin-bottom: 24px;
+        border: 2px solid rgba(67, 154, 107, 0.3);
+        box-shadow: 0 8px 20px rgba(27, 59, 43, 0.06);
+        opacity: 0;
+        animation: smoothFadeIn 0.8s ease-out forwards;
+        transition: transform 0.4s cubic-bezier(0.34, 1.8, 0.64, 1), box-shadow 0.3s ease;
+      }
+
+      /* Staggered Fade-In Delays */
+      .about-section {
+        animation-delay: 0.15s;
+      }
+
+      .stats-section {
+        animation-delay: 0.3s;
+      }
+
+      /* Distinct Styling for Favorites Section (Class 3) */
+      .favorites-section {
+        background-color: #EBF7F0;
+        border: 2.5px dashed #439A6B;
+        animation-delay: 0.45s;
+      }
+
+      .gallery-section {
+        animation-delay: 0.6s;
+      }
+
+      .portfolio-section {
+        animation-delay: 0.75s;
+      }
+
+      .links-section {
+        animation-delay: 0.9s;
+      }
+
+      /* Bouncy Card Hover */
+      .card:hover {
+        transform: translateY(-7px) scale(1.015);
+        box-shadow: 0 14px 28px rgba(67, 154, 107, 0.18);
+      }
+
+      h2 {
+        font-family: 'Quicksand', sans-serif;
+        color: #439A6B;
+        font-size: 1.55rem;
+        margin-top: 0;
+        margin-bottom: 14px;
+      }
+
+      /* Cute Callout Box for Fun Fact */
+      .fun-fact-box {
+        background-color: #EBF7F0;
+        padding: 15px 18px;
+        border-radius: 18px;
+        border-left: 5px solid #439A6B;
+        margin-top: 14px;
+      }
+
+      /* 4-Box Quick Stats Grid */
+      .stats-grid {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .stat-pill-box {
+        flex: 1;
+        min-width: 130px;
+        background-color: #EBF7F0;
+        padding: 16px 12px;
+        border-radius: 20px;
+        text-align: center;
+        border: 1.5px solid rgba(67, 154, 107, 0.35);
+        transition: transform 0.35s cubic-bezier(0.34, 1.8, 0.64, 1), background-color 0.2s ease;
+      }
+
+      .stat-pill-box:hover {
+        transform: translateY(-5px) scale(1.04);
+        background-color: #FFFFFF;
+      }
+
+      .stat-emoji {
+        font-size: 1.6rem;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .stat-pill-box strong {
+        font-family: 'Quicksand', sans-serif;
+        color: #439A6B;
+        font-size: 0.95rem;
+        display: block;
+      }
+
+      .stat-pill-box p {
+        margin: 4px 0 0 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      /* Custom Heart Bullet List */
+      .cute-list {
+        list-style: none;
+        padding-left: 4px;
+        margin: 0;
+      }
+
+      .cute-list li {
+        margin-bottom: 12px;
+        padding-left: 26px;
+        position: relative;
+        transition: transform 0.35s cubic-bezier(0.34, 1.8, 0.64, 1), color 0.2s ease;
+      }
+
+      .cute-list li::before {
+        content: "💚";
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 0.9rem;
+      }
+
+      .cute-list li:last-child {
+        margin-bottom: 0;
+      }
+
+      .cute-list li:hover {
+        transform: translateX(10px) scale(1.01);
+        color: #439A6B;
+      }
+
+      /* Image Gallery */
+      .image-grid {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .image-box {
+        flex: 1;
+        min-width: 250px;
+        background-color: #EBF7F0;
+        padding: 12px;
+        border-radius: 22px;
+        text-align: center;
+        border: 2px dashed rgba(67, 154, 107, 0.45);
+        transition: transform 0.4s cubic-bezier(0.34, 1.8, 0.64, 1);
+      }
+
+      .image-box:hover {
+        transform: translateY(-6px) rotate(1.5deg);
+      }
+
+      .gallery-img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        border-radius: 16px;
+        display: block;
+        transition: transform 0.4s cubic-bezier(0.34, 1.8, 0.64, 1);
+      }
+
+      .image-box:hover .gallery-img {
+        transform: scale(1.04);
+      }
+
+      .caption {
+        font-family: 'Quicksand', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #1B3B2B;
+        margin: 10px 0 2px 0;
+      }
+
+      /* Cute Browser Window Frame for Live Portfolio Preview */
+      .browser-frame {
+        border: 2.5px solid #439A6B;
+        border-radius: 20px;
+        overflow: hidden;
+        background-color: #EBF7F0;
+        margin: 16px 0;
+        box-shadow: 0 6px 16px rgba(67, 154, 107, 0.12);
+      }
+
+      .browser-bar {
+        background-color: #EBF7F0;
+        padding: 10px 14px;
+        border-bottom: 2px dashed rgba(67, 154, 107, 0.4);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .browser-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: #439A6B;
+        display: inline-block;
+      }
+
+      .browser-url {
+        background-color: #FFFFFF;
+        color: #1B3B2B;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 3px 12px;
+        border-radius: 50px;
+        margin-left: 8px;
+        border: 1px solid rgba(67, 154, 107, 0.3);
+      }
+
+      .portfolio-embed {
+        width: 100%;
+        height: 420px;
+        border: none;
+        display: block;
+        background-color: #FFFFFF;
+      }
+
+      /* Pill-Shaped Link Buttons with Jelly Bounce */
+      .button-group {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+
+      .btn {
+        background-color: #439A6B;
+        color: #FFFFFF;
+        text-decoration: none;
+        padding: 11px 22px;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        display: inline-block;
+        box-shadow: 0 4px 10px rgba(67, 154, 107, 0.25);
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn:hover {
+        background-color: #1B3B2B;
+        animation: buttonBoing 0.45s ease forwards;
+        box-shadow: 0 8px 16px rgba(27, 59, 43, 0.25);
+      }
+
+      .btn:active {
+        transform: scale(0.95);
+      }
+
+      /* Footer */
+      .profile-footer {
+        text-align: center;
+        font-family: 'Quicksand', sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: #439A6B;
+        margin-top: 10px;
+        opacity: 0;
+        animation: smoothFadeIn 0.8s ease-out 1.05s forwards;
+      }
+
+    </style>
 
     <!-- Google Fonts: Quicksand + Plus Jakarta Sans -->
     <link rel="preconnect" href="https://googleapis.com">
